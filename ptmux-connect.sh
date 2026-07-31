@@ -47,7 +47,12 @@ if [ "${#positionals[@]}" -gt 2 ]; then
 fi
 
 session=${positionals[0]}
-host=${positionals[1]:-}
+
+if [ "${#positionals[@]}" -eq 1 ]; then
+  host=${PTMUX_HOST:-}
+else
+  host=${positionals[1]}
+fi
 
 # Find the helper beside this script, independent of the caller's cwd.
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)

@@ -50,12 +50,16 @@ ptmux my-session                 # connect locally
 ptmux my-session user@devbox     # connect over SSH
 ptmux -CC my-session             # connect locally with iTerm integration
 ptmux -CC my-session user@devbox # connect remotely with iTerm integration
+
+# alternatively, define your default SSH host via an env var
+PTMUX_HOST=user@devbox ptmux my-session
 ```
 
 The first non-flag argument is the session name. An optional second non-flag
 argument is an SSH host. Dash-prefixed arguments are forwarded to tmux as
 global flags. Remote hosts only need bash and tmux; no ptmux installation is
-required there.
+required there. If no host argument is provided, `PTMUX_HOST` is used when it
+is set. An explicit host argument takes precedence over `PTMUX_HOST`.
 
 If you have Nix, you can run it directly from the flake:
 
