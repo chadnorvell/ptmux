@@ -86,3 +86,12 @@ enable it:
   programs.ptmux.enable = true;
 }
 ```
+
+With nix-darwin, use the corresponding Darwin module:
+
+```nix
+{
+  imports = [ inputs.ptmux.darwinModules.default ];
+  programs.ptmux.enable = true;
+}
+```

@@ -79,5 +79,7 @@
               environment.systemPackages = [ cfg.package ];
             };
           };
+
+        darwinModules.default = self.nixosModules.default;
       };
 }
